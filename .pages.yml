@@ -55,7 +55,7 @@ content:
       - name: author
         label: Author
         type: string
-        default: Belfast Local Business
+        description: "Leave blank to show each site's own name. Use a name with a bio file (e.g. Adrian) to link to an author page."
       - name: image
         label: Main photo
         type: image
@@ -64,11 +64,133 @@ content:
         label: Photo description
         type: string
         description: "Describe the photo in a few words. Helps Google and blind readers."
+      - name: imageCaption
+        label: Photo caption
+        type: string
+        description: "Shown under the photo. Optional."
+      - name: image2
+        label: Second photo
+        type: image
+        description: "Optional. Shown after the article text."
+      - name: image2Alt
+        label: Second photo description
+        type: string
+      - name: image2Caption
+        label: Second photo caption
+        type: string
+      - name: youtube
+        label: YouTube video link
+        type: string
+        description: "Paste the YouTube link. It appears between the first and second sub-headings."
       - name: pinned
         label: Pin to top of homepage
         type: boolean
         default: false
         description: "Keeps this as the lead story. Untick it when you want to replace it."
+      - name: pinnedUntil
+        label: Pinned until
+        type: date
+        options:
+          format: yyyy-MM-dd
+        description: "Optional. The story stops being the lead after this date."
+      - name: sites
+        label: Publish on
+        type: select
+        default: [all]
+        options:
+          multiple: true
+          values:
+              - name: all
+                label: All sites
+              - name: belfastlocalbusiness
+                label: Belfast Local Business
+              - name: wearebelfast
+                label: We Are Belfast
+              - name: localinbelfast
+                label: Local in Belfast
+              - name: bestinbelfast
+                label: Best in Belfast
+              - name: bestinlisburn
+                label: Best in Lisburn
+              - name: youronlineguide
+                label: Your Online Guide
+              - name: yourlocalexperts
+                label: Your Local Experts
+              - name: localni
+                label: Local NI
+              - name: wearenewry
+                label: We Are Newry
+              - name: edinburghpost
+                label: Edinburgh Post
+              - name: liverpoolfreepress
+                label: Liverpool Free Press
+              - name: newcastleherald
+                label: Newcastle Herald
+        description: "Choose All sites, or pick particular sites. Go Local News always carries every story."
+      - name: canonicalToHub
+        label: Point copies to Go Local News (canonical)
+        type: boolean
+        default: true
+        description: "On: Google treats Go Local News as the original. Off: every copy stands on its own."
+      - name: rankOn
+        label: Let these sites' copies rank on their own
+        type: select
+        options:
+          multiple: true
+          values:
+              - name: belfastlocalbusiness
+                label: Belfast Local Business
+              - name: wearebelfast
+                label: We Are Belfast
+              - name: localinbelfast
+                label: Local in Belfast
+              - name: bestinbelfast
+                label: Best in Belfast
+              - name: bestinlisburn
+                label: Best in Lisburn
+              - name: youronlineguide
+                label: Your Online Guide
+              - name: yourlocalexperts
+                label: Your Local Experts
+              - name: localni
+                label: Local NI
+              - name: wearenewry
+                label: We Are Newry
+              - name: edinburghpost
+                label: Edinburgh Post
+              - name: liverpoolfreepress
+                label: Liverpool Free Press
+              - name: newcastleherald
+                label: Newcastle Herald
+        description: "Optional. Only used when the canonical setting is on."
+      - name: pressRelease
+        label: Paid press release
+        type: boolean
+        default: false
+        description: "Adds a Press release label and marks the business link as sponsored."
+      - name: business
+        label: Business details (shown at the foot of the article)
+        type: object
+        fields:
+          - name: name
+            label: Business name
+            type: string
+          - name: address
+            label: Address
+            type: string
+          - name: phone
+            label: Phone
+            type: string
+          - name: email
+            label: Email
+            type: string
+          - name: website
+            label: Website
+            type: string
+          - name: map
+            label: Google Maps embed
+            type: text
+            description: "In Google Maps: Share > Embed a map > Copy HTML, then paste it here."
       - name: draft
         label: Draft (hide from site)
         type: boolean
@@ -76,6 +198,8 @@ content:
       - name: body
         label: Article
         type: rich-text
+        options:
+          format: markdown
 
   - name: offers
     label: Offers
@@ -110,3 +234,36 @@ content:
       - name: link
         label: Business website or social link
         type: string
+      - name: sites
+        label: Show on
+        type: select
+        default: [all]
+        options:
+          multiple: true
+          values:
+              - name: all
+                label: All sites
+              - name: belfastlocalbusiness
+                label: Belfast Local Business
+              - name: wearebelfast
+                label: We Are Belfast
+              - name: localinbelfast
+                label: Local in Belfast
+              - name: bestinbelfast
+                label: Best in Belfast
+              - name: bestinlisburn
+                label: Best in Lisburn
+              - name: youronlineguide
+                label: Your Online Guide
+              - name: yourlocalexperts
+                label: Your Local Experts
+              - name: localni
+                label: Local NI
+              - name: wearenewry
+                label: We Are Newry
+              - name: edinburghpost
+                label: Edinburgh Post
+              - name: liverpoolfreepress
+                label: Liverpool Free Press
+              - name: newcastleherald
+                label: Newcastle Herald
